@@ -78,4 +78,12 @@ public class ValidacionDatosTests
         Assert.Throws<DatoInvalidoException>(() => Datos.Paquete(valorDeclarado: 0m));
         Assert.Throws<DatoInvalidoException>(() => Datos.Paquete(valorDeclarado: 100.5m));
     }
+
+    [Fact]
+    public void Paquete_ConMasPrecisionOTamanoDelAdmitido_EsInvalido()
+    {
+        Assert.Throws<DatoInvalidoException>(() => Datos.Paquete(largo: 0.12345m));
+        Assert.Throws<DatoInvalidoException>(() => Datos.Paquete(peso: 1.2345m));
+        Assert.Throws<DatoInvalidoException>(() => Datos.Paquete(alto: decimal.MaxValue));
+    }
 }

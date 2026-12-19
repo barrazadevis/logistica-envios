@@ -42,4 +42,12 @@ public sealed class Envio
 
         return new Envio(numeroRemesa, fechaVenta, remitente, destinatario, paquete, tarifario.Liquidar(paquete));
     }
+
+    /// <summary>
+    /// Reconstruye una venta ya registrada con la liquidación que se le aplicó en su momento.
+    /// Uso exclusivo de los adaptadores de persistencia.
+    /// </summary>
+    public static Envio Reconstituir(long numeroRemesa, DateTimeOffset fechaVenta, Persona remitente,
+        Persona destinatario, Paquete paquete, Liquidacion liquidacion) =>
+        new(numeroRemesa, fechaVenta, remitente, destinatario, paquete, liquidacion);
 }
