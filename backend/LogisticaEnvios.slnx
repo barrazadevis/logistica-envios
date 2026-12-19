@@ -1,8 +1,11 @@
 <Solution>
   <Folder Name="/src/">
+    <Project Path="src/LogisticaEnvios.Application/LogisticaEnvios.Application.csproj" />
     <Project Path="src/LogisticaEnvios.Domain/LogisticaEnvios.Domain.csproj" />
+    <Project Path="src/LogisticaEnvios.Infrastructure/LogisticaEnvios.Infrastructure.csproj" />
   </Folder>
   <Folder Name="/tests/">
     <Project Path="tests/LogisticaEnvios.Domain.Tests/LogisticaEnvios.Domain.Tests.csproj" />
+    <Project Path="tests/LogisticaEnvios.Infrastructure.Tests/LogisticaEnvios.Infrastructure.Tests.csproj" />
   </Folder>
 </Solution>
