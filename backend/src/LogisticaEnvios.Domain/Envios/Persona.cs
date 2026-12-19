@@ -10,6 +10,12 @@ public sealed partial record Persona
     public const int LongitudMaximaNombre = 50;
     public const int LongitudMaximaDireccion = 150;
 
+    // Públicos para que los contratos de entrada validen con las mismas reglas.
+    // El patrón de nombre admite un espacio entre palabras por los apellidos compuestos ("De la Hoz").
+    public const string PatronNombre = @"\A[A-Za-zÁÉÍÓÚÜÑáéíóúüñ]+( [A-Za-zÁÉÍÓÚÜÑáéíóúüñ]+)*\z";
+    public const string PatronDireccion = @"\A(?=.*[A-Za-z0-9])[A-Za-z0-9ÁÉÍÓÚÜÑáéíóúüñ #\-.,]+\z";
+    public const string PatronTelefono = @"\A[0-9]{7,10}\z";
+
     public Documento Documento { get; }
     public string PrimerNombre { get; }
     public string? SegundoNombre { get; }
@@ -43,13 +49,13 @@ public sealed partial record Persona
         Ciudad = ciudad;
 
         Direccion = Limpiar(direccion);
-        if (Direccion.Length > LongitudMaximaDireccion || !PatronDireccion().IsMatch(Direccion))
+        if (Direccion.Length > LongitudMaximaDireccion || !RegexDireccion().IsMatch(Direccion))
             throw new DatoInvalidoException(nameof(Direccion),
                 $"La dirección es obligatoria, de máximo {LongitudMaximaDireccion} caracteres, y solo admite letras, números, espacios y los signos # - . ,");
 
         // Sin Trim: la regla pide dígitos sin espacios.
         Telefono = telefono ?? string.Empty;
-        if (!PatronTelefono().IsMatch(Telefono))
+        if (!RegexTelefono().IsMatch(Telefono))
             throw new DatoInvalidoException(nameof(Telefono), "El teléfono debe tener entre 7 y 10 dígitos, sin espacios.");
     }
 
@@ -62,7 +68,7 @@ public sealed partial record Persona
         var limpio = Limpiar(valor);
         if (limpio.Length == 0) return null;
 
-        return limpio.Length <= LongitudMaximaNombre && PatronNombre().IsMatch(limpio)
+        return limpio.Length <= LongitudMaximaNombre && RegexNombre().IsMatch(limpio)
             ? limpio
             : throw new DatoInvalidoException(campo,
                 $"{etiqueta} solo admite letras y máximo {LongitudMaximaNombre} caracteres.");
@@ -72,13 +78,7 @@ public sealed partial record Persona
     private static string Limpiar(string? valor) =>
         (valor ?? string.Empty).Trim().Normalize(NormalizationForm.FormC);
 
-    // Admite un espacio entre palabras por los apellidos compuestos ("De la Hoz").
-    [GeneratedRegex(@"\A[A-Za-zÁÉÍÓÚÜÑáéíóúüñ]+( [A-Za-zÁÉÍÓÚÜÑáéíóúüñ]+)*\z")]
-    private static partial Regex PatronNombre();
-
-    [GeneratedRegex(@"\A(?=.*[A-Za-z0-9])[A-Za-z0-9ÁÉÍÓÚÜÑáéíóúüñ #\-.,]+\z")]
-    private static partial Regex PatronDireccion();
-
-    [GeneratedRegex(@"\A[0-9]{7,10}\z")]
-    private static partial Regex PatronTelefono();
+    [GeneratedRegex(PatronNombre)] private static partial Regex RegexNombre();
+    [GeneratedRegex(PatronDireccion)] private static partial Regex RegexDireccion();
+    [GeneratedRegex(PatronTelefono)] private static partial Regex RegexTelefono();
 }

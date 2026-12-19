@@ -18,23 +18,29 @@ public sealed partial record Documento
 
     public Documento(TipoDocumento tipo, string? numero)
     {
-        var limpio = (numero ?? string.Empty).Trim().ToUpperInvariant();
+        if (ObtenerError(tipo, numero) is { } error)
+            throw new DatoInvalidoException(nameof(Numero), error);
 
+        Tipo = tipo;
+        Numero = Limpiar(numero);
+    }
+
+    /// <summary>Regla incumplida, o null si el número es válido para el tipo.</summary>
+    public static string? ObtenerError(TipoDocumento tipo, string? numero)
+    {
         var (patron, regla) = tipo switch
         {
             TipoDocumento.CC => (Cedula(), "La CC debe tener entre 5 y 10 dígitos."),
             TipoDocumento.CE => (Extranjeria(), "La CE debe tener entre 6 y 10 dígitos."),
             TipoDocumento.NIT => (Nit(), "El NIT debe tener 9 dígitos, con dígito de verificación opcional (900123456-7)."),
             TipoDocumento.Pasaporte => (Pasaporte(), "El pasaporte debe tener entre 5 y 15 letras o números."),
-            _ => throw new DatoInvalidoException(nameof(Tipo), "El tipo de documento no es válido.")
+            _ => (null, "El tipo de documento no es válido.")
         };
 
-        if (!patron.IsMatch(limpio))
-            throw new DatoInvalidoException(nameof(Numero), regla);
-
-        Tipo = tipo;
-        Numero = limpio;
+        return patron is not null && patron.IsMatch(Limpiar(numero)) ? null : regla;
     }
+
+    private static string Limpiar(string? numero) => (numero ?? string.Empty).Trim().ToUpperInvariant();
 
     [GeneratedRegex(@"\A[0-9]{5,10}\z")] private static partial Regex Cedula();
     [GeneratedRegex(@"\A[0-9]{6,10}\z")] private static partial Regex Extranjeria();
