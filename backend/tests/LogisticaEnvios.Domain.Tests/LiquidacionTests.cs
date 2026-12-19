@@ -91,6 +91,15 @@ public class LiquidacionTests
         Verificar(l, 50_000m, 2m, 1_000m, 51_000m, 5_100m, 56_100m);
     }
 
+    [Fact]
+    public void MensajesDeRechazo_UsanFormatoColombianoSinCerosSobrantes()
+    {
+        Assert.Equal("El valor declarado ($1.500.001) supera el tope permitido ($1.500.000).",
+            new ValorDeclaradoExcedidoException(1_500_001m, 1_500_000.0000m).Message);
+        Assert.Equal("El volumen del paquete (1,35 m³) supera el límite permitido (1,2 m³).",
+            new VolumenExcedidoException(1.350m, 1.2000m).Message);
+    }
+
     private static decimal D(string valor) =>
         decimal.Parse(valor, System.Globalization.CultureInfo.InvariantCulture);
 

@@ -39,7 +39,7 @@ internal sealed class SeguridadYErroresFilter : IOperationFilter
         ["401"] = """{"title":"Unauthorized","status":401}""",
         ["403"] = """{"title":"Forbidden","status":403}""",
         ["404"] = """{"title":"Recurso no encontrado","status":404,"detail":"No existe la remesa 1000099.","codigo":"NO_ENCONTRADO"}""",
-        ["422"] = """{"title":"Venta rechazada","status":422,"detail":"El volumen del paquete (1.35 m³) supera el límite permitido (1.2 m³).","codigo":"VOLUMEN_EXCEDIDO"}""",
+        ["422"] = """{"title":"Venta rechazada","status":422,"detail":"El volumen del paquete (1,35 m³) supera el límite permitido (1,2 m³).","codigo":"VOLUMEN_EXCEDIDO"}""",
         ["500"] = """{"title":"Error de configuración","status":500,"detail":"Los parámetros de negocio no son válidos. Avise al administrador.","codigo":"PARAMETRIZACION_INVALIDA"}"""
     };
 
