@@ -4,6 +4,7 @@ using LogisticaEnvios.Domain.Envios;
 using LogisticaEnvios.Infrastructure.Persistencia;
 using LogisticaEnvios.Infrastructure.Persistencia.Semilla;
 using Microsoft.Data.SqlClient;
+using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
 
 namespace LogisticaEnvios.Infrastructure.Tests;
@@ -25,9 +26,14 @@ public abstract class PruebaConBaseDatos : IAsyncLifetime
             InitialCatalog = $"LogisticaEnvios_Test_{Guid.NewGuid():N}"
         };
 
+        var configuracion = new ConfigurationBuilder().AddInMemoryCollection(new Dictionary<string, string?>
+        {
+            ["ConnectionStrings:Logistica"] = conexion.ConnectionString
+        }).Build();
+
         _servicios = new ServiceCollection()
             .AddAplicacion()
-            .AddInfraestructura(conexion.ConnectionString)
+            .AddInfraestructura(configuracion)
             .BuildServiceProvider(new ServiceProviderOptions { ValidateOnBuild = true, ValidateScopes = true });
     }
 

@@ -22,8 +22,8 @@ internal sealed class RegistrarEnvio(
         // bloquea a las demás ventas y conviene retenerlo lo mínimo.
         var paquete = new Paquete(comando.Paquete.LargoM, comando.Paquete.AnchoM, comando.Paquete.AltoM,
             comando.Paquete.PesoKg, comando.Paquete.ValorDeclarado);
-        var remitente = await CrearPersonaAsync(comando.Remitente, ct);
-        var destinatario = await CrearPersonaAsync(comando.Destinatario, ct);
+        var remitente = await CrearPersonaAsync(comando.Remitente, nameof(comando.Remitente), ct);
+        var destinatario = await CrearPersonaAsync(comando.Destinatario, nameof(comando.Destinatario), ct);
         var tarifario = await tarifarios.ObtenerVigenteAsync(ct);
 
         return await unidadDeTrabajo.EjecutarEnTransaccionAsync(async token =>
@@ -35,10 +35,10 @@ internal sealed class RegistrarEnvio(
         }, ct);
     }
 
-    private async Task<Persona> CrearPersonaAsync(DatosPersona datos, CancellationToken ct)
+    private async Task<Persona> CrearPersonaAsync(DatosPersona datos, string seccion, CancellationToken ct)
     {
         var ciudad = await ciudades.ObtenerAsync(datos.CodigoCiudad, ct)
-            ?? throw new DatoInvalidoException(nameof(datos.CodigoCiudad), "La ciudad no existe en el catálogo.");
+            ?? throw new DatoInvalidoException($"{seccion}.{nameof(datos.CodigoCiudad)}", "La ciudad no existe en el catálogo.");
 
         return new Persona(new Documento(datos.TipoDocumento, datos.NumeroDocumento),
             datos.PrimerNombre, datos.SegundoNombre, datos.PrimerApellido, datos.SegundoApellido,
