@@ -23,21 +23,27 @@ import { Component, inject, input, output } from '@angular/core';
     }
   `,
   styles: `
+    :host {
+      display: block;
+      max-width: 50rem;
+      margin: 0 auto;
+    }
     .acciones {
       display: flex;
       gap: 0.75rem;
       margin-bottom: 1rem;
     }
     article {
-      max-width: 50rem;
       padding: 2rem;
       background: #fff;
       border: 1px solid var(--linea);
       border-radius: var(--radio);
     }
     @media print {
-      article {
+      :host {
         max-width: none;
+      }
+      article {
         padding: 0;
         border: 0;
       }

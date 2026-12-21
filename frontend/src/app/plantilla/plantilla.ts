@@ -27,7 +27,8 @@ import { SesionStore } from '../autenticacion/aplicacion/sesion.store';
       flex-wrap: wrap;
       align-items: center;
       gap: 0.5rem 2rem;
-      padding: 1rem 1.5rem;
+      /* Alinea el encabezado con el contenido, que mide como máximo 80rem. */
+      padding: 1rem max(1.5rem, calc((100% - 80rem) / 2 + 1.5rem));
       background: var(--superficie);
       border-bottom: 1px solid var(--linea);
     }
