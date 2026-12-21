@@ -84,7 +84,7 @@
         <dt>
           Recargo valor declarado
           @if (liquidacion) {
-            ({{ liquidacion.porcentajeRecargo | number }} %)
+            ({{ liquidacion.porcentajeRecargo | number }}&nbsp;%)
           }
         </dt>
         <dd>
@@ -101,7 +101,7 @@
         <dt>
           IVA
           @if (liquidacion) {
-            ({{ liquidacion.porcentajeIva | number }} %)
+            ({{ liquidacion.porcentajeIva | number }}&nbsp;%)
           }
         </dt>
         <dd>{{ (liquidacion?.iva | currency: 'COP' : 'symbol-narrow' : '1.2-2') ?? '—' }}</dd>

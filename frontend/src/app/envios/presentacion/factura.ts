@@ -38,7 +38,7 @@ import { MarcoDocumento } from './marco-documento';
             </tr>
             <tr>
               <th scope="row">
-                Cargo por valor declarado ({{ valores.porcentajeRecargo | number }} %)
+                Cargo por valor declarado ({{ valores.porcentajeRecargo | number }}&nbsp;%)
               </th>
               <td>
                 {{ valores.cargoValorDeclarado | currency: 'COP' : 'symbol-narrow' : '1.2-2' }}
@@ -49,7 +49,7 @@ import { MarcoDocumento } from './marco-documento';
               <td>{{ valores.subtotal | currency: 'COP' : 'symbol-narrow' : '1.2-2' }}</td>
             </tr>
             <tr>
-              <th scope="row">IVA ({{ valores.porcentajeIva | number }} %)</th>
+              <th scope="row">IVA ({{ valores.porcentajeIva | number }}&nbsp;%)</th>
               <td>{{ valores.iva | currency: 'COP' : 'symbol-narrow' : '1.2-2' }}</td>
             </tr>
             <tr class="total">
