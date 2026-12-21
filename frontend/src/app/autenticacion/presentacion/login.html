@@ -1,0 +1,42 @@
+<main>
+  <h1>Logística Envíos</h1>
+  <p class="secundario">Registro, liquidación y consulta de remesas</p>
+
+  @if (motivo() === 'expirada' && !error()) {
+    <p class="mensaje" role="status">Su sesión terminó. Ingrese de nuevo para continuar.</p>
+  }
+  @if (error(); as mensaje) {
+    <p class="mensaje error" role="alert">{{ mensaje }}</p>
+  }
+
+  <form novalidate (submit)="entrar($event)">
+    <div class="campo">
+      <label for="usuario">Usuario</label>
+      <input
+        #campoUsuario
+        id="usuario"
+        type="text"
+        autocomplete="username"
+        autocapitalize="none"
+        maxlength="50"
+        [value]="usuario()"
+        (input)="usuario.set(campoUsuario.value)"
+      />
+    </div>
+    <div class="campo">
+      <label for="contrasena">Contraseña</label>
+      <input
+        #campoContrasena
+        id="contrasena"
+        type="password"
+        autocomplete="current-password"
+        maxlength="128"
+        [value]="contrasena()"
+        (input)="contrasena.set(campoContrasena.value)"
+      />
+    </div>
+    <button type="submit" class="principal" [disabled]="enviando()">
+      {{ enviando() ? 'Ingresando…' : 'Ingresar' }}
+    </button>
+  </form>
+</main>

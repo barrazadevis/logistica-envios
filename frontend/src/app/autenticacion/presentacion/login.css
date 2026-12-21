@@ -1,0 +1,18 @@
+:host {
+  display: grid;
+  place-items: center;
+  min-height: 100vh;
+  padding: 1rem;
+}
+main {
+  width: min(24rem, 100%);
+  padding: 2rem;
+  background: var(--superficie);
+  border-top: 6px solid var(--acento);
+  border-radius: var(--radio);
+}
+form {
+  display: grid;
+  gap: 1rem;
+  margin-top: 1.5rem;
+}
