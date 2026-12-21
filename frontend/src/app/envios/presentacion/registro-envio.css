@@ -5,6 +5,8 @@
 }
 aside {
   padding: 1.5rem;
+  background: var(--superficie);
+  border: 1px solid var(--linea);
   border-radius: var(--radio);
 }
 h2 {

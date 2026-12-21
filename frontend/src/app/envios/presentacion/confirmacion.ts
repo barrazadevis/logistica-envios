@@ -9,7 +9,7 @@ import { cargarDocumento, IMPRIMIR_AL_ABRIR } from './carga-documento';
   imports: [CurrencyPipe, RouterLink],
   template: `
     @if (envio.datos(); as venta) {
-      <section class="oscuro">
+      <section>
         <h1>Venta registrada</h1>
         <p class="etiqueta">Número de remesa</p>
         <p class="numero destacado">{{ venta.numeroRemesa }}</p>
@@ -38,6 +38,8 @@ import { cargarDocumento, IMPRIMIR_AL_ABRIR } from './carga-documento';
   styles: `
     section {
       padding: clamp(1.5rem, 5vw, 3.5rem);
+      background: var(--superficie);
+      border: 1px solid var(--linea);
       border-radius: var(--radio);
     }
     .etiqueta {

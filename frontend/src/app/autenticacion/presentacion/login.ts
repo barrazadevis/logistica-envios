@@ -7,7 +7,6 @@ import { SesionStore } from '../aplicacion/sesion.store';
   selector: 'app-login',
   templateUrl: './login.html',
   styleUrl: './login.css',
-  host: { class: 'oscuro' },
 })
 export class Login {
   private readonly sesion = inject(SesionStore);

@@ -3,6 +3,7 @@
   place-items: center;
   min-height: 100vh;
   padding: 1.5rem;
+  background: var(--superficie);
 }
 main {
   width: min(25rem, 100%);
@@ -17,7 +18,7 @@ form {
   gap: 1.5rem;
   margin-top: 2.5rem;
 }
-/* En pantalla completa negra los campos son solo una línea. */
+/* En esta pantalla, sin tarjetas, los campos son solo una línea. */
 .campo label {
   margin: 0;
   color: var(--secundario);
@@ -28,16 +29,17 @@ form {
   font-size: 1.125rem;
   background: transparent;
   border: 0;
-  border-bottom: 1px solid var(--tinta);
+  border-bottom: 1px solid var(--borde);
   border-radius: 0;
 }
 .campo input:focus-visible {
   outline: 0;
+  border-color: var(--tinta);
   box-shadow: 0 1px 0 var(--tinta);
 }
-/* El autocompletado de Chrome pinta un fondo claro que solo se puede tapar con una sombra. */
+/* El autocompletado de Chrome pinta un fondo azulado que solo se puede tapar con una sombra. */
 .campo input:autofill {
-  box-shadow: inset 0 0 0 100px var(--negro);
+  box-shadow: inset 0 0 0 100px var(--superficie);
   -webkit-text-fill-color: var(--tinta);
 }
 .principal {

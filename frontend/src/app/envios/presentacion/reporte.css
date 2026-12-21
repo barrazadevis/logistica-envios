@@ -1,6 +1,7 @@
 .tabla {
   overflow-x: auto;
   background: var(--superficie);
+  border: 1px solid var(--linea);
   border-radius: var(--radio);
 }
 table {
@@ -48,4 +49,7 @@ td.cifra {
 }
 .paginas {
   margin-top: 1rem;
+}
+tbody tr:last-child > * {
+  border-bottom: 0;
 }

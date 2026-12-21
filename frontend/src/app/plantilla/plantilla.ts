@@ -6,7 +6,7 @@ import { SesionStore } from '../autenticacion/aplicacion/sesion.store';
   selector: 'app-plantilla',
   imports: [RouterLink, RouterLinkActive, RouterOutlet],
   template: `
-    <header class="oscuro no-imprimir">
+    <header class="no-imprimir">
       <strong>Logística Envíos</strong>
       <nav aria-label="Principal">
         <a routerLink="/envios/nuevo" routerLinkActive="activo" ariaCurrentWhenActive="page"
@@ -28,6 +28,8 @@ import { SesionStore } from '../autenticacion/aplicacion/sesion.store';
       align-items: center;
       gap: 0.5rem 2rem;
       padding: 1rem 1.5rem;
+      background: var(--superficie);
+      border-bottom: 1px solid var(--linea);
     }
     header strong {
       font-size: 1.15rem;

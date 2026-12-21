@@ -1,28 +1,13 @@
 :root {
-  --negro: #000;
   --tinta: #18191a;
   --secundario: #5c5e61;
-  --fondo: #f1f2f3;
+  --fondo: #f6f7f8;
   --superficie: #fff;
-  --linea: #dfe2e5;
-  --borde: #85888c;
-  --boton: #18191a;
-  --boton-texto: #fefefe;
+  --linea: #e4e6e9;
+  --borde: #8b8e93;
   --peligro: #b3261e;
   --radio: 16px;
   --radio-campo: 10px;
-}
-
-/* Superficies negras: invierte los colores de texto, líneas y botones de lo que contienen. */
-.oscuro {
-  --tinta: #fefefe;
-  --secundario: #bfbfbf;
-  --linea: #35373a;
-  --borde: #85888c;
-  --boton: #fefefe;
-  --boton-texto: #18191a;
-  color: var(--tinta);
-  background: var(--negro);
 }
 
 *,
@@ -53,7 +38,7 @@ h1 {
 .destacado {
   width: fit-content;
   color: transparent;
-  background: linear-gradient(100deg, #fefefe 35%, #8d8f93);
+  background: linear-gradient(100deg, var(--tinta) 35%, #85888c);
   background-clip: text;
 }
 
@@ -104,9 +89,9 @@ button:hover:enabled,
 }
 
 .principal {
-  color: var(--boton-texto);
-  background: var(--boton);
-  border-color: var(--boton);
+  color: #fff;
+  background: var(--tinta);
+  border-color: var(--tinta);
 }
 
 .principal:hover:enabled,
@@ -129,7 +114,7 @@ fieldset {
   margin: 0;
   padding: 1.5rem;
   background: var(--superficie);
-  border: 0;
+  border: 1px solid var(--linea);
   border-radius: var(--radio);
 }
 
