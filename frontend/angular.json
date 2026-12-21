@@ -25,6 +25,7 @@
               }
             ],
             "styles": [
+              "node_modules/@fontsource-variable/figtree/index.css",
               "src/styles.css"
             ]
           },

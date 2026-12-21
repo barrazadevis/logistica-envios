@@ -24,7 +24,8 @@ import { AvisosStore } from './avisos.store';
       max-width: min(28rem, calc(100vw - 2rem));
       padding: 0.75rem 1rem;
       color: #fff;
-      background: var(--tinta);
+      background: var(--negro);
+      border: 1px solid #35373a;
       border-radius: var(--radio);
       box-shadow: 0 8px 24px rgb(0 0 0 / 25%);
     }

@@ -6,7 +6,7 @@ import { SesionStore } from '../autenticacion/aplicacion/sesion.store';
   selector: 'app-plantilla',
   imports: [RouterLink, RouterLinkActive, RouterOutlet],
   template: `
-    <header class="no-imprimir">
+    <header class="oscuro no-imprimir">
       <strong>Logística Envíos</strong>
       <nav aria-label="Principal">
         <a routerLink="/envios/nuevo" routerLinkActive="activo" ariaCurrentWhenActive="page"
@@ -27,9 +27,11 @@ import { SesionStore } from '../autenticacion/aplicacion/sesion.store';
       flex-wrap: wrap;
       align-items: center;
       gap: 0.5rem 2rem;
-      padding: 0.75rem 1.5rem;
-      background: var(--superficie);
-      border-bottom: 1px solid var(--linea);
+      padding: 1rem 1.5rem;
+    }
+    header strong {
+      font-size: 1.15rem;
+      letter-spacing: -0.02em;
     }
     nav {
       display: flex;
@@ -37,13 +39,16 @@ import { SesionStore } from '../autenticacion/aplicacion/sesion.store';
     }
     nav a {
       padding: 0.35rem 0;
-      color: var(--tinta);
+      color: var(--secundario);
       text-decoration: none;
-      border-bottom: 3px solid transparent;
+      border-bottom: 2px solid transparent;
+    }
+    nav a:hover,
+    nav a.activo {
+      color: var(--tinta);
     }
     nav a.activo {
-      font-weight: 700;
-      border-color: var(--acento);
+      border-color: currentcolor;
     }
     .usuario {
       display: flex;
@@ -54,7 +59,7 @@ import { SesionStore } from '../autenticacion/aplicacion/sesion.store';
     main {
       max-width: 80rem;
       margin: 0 auto;
-      padding: 1.5rem;
+      padding: 2rem 1.5rem;
     }
     @media print {
       main {

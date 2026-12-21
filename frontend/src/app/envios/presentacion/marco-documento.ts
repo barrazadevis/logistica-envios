@@ -32,13 +32,12 @@ import { Component, inject, input, output } from '@angular/core';
       max-width: 50rem;
       padding: 2rem;
       background: #fff;
-      border: 1px solid var(--linea);
+      border-radius: var(--radio);
     }
     @media print {
       article {
         max-width: none;
         padding: 0;
-        border: 0;
       }
     }
   `,

@@ -4,7 +4,7 @@ header {
   justify-content: space-between;
   gap: 1rem;
   padding-bottom: 1rem;
-  border-bottom: 3px solid var(--tinta);
+  border-bottom: 2px solid var(--tinta);
 }
 header p,
 h1 {
@@ -14,7 +14,6 @@ header .numero {
   font-size: 2rem;
   font-weight: 800;
   line-height: 1;
-  font-variant-numeric: tabular-nums;
 }
 .partes {
   display: grid;
@@ -39,5 +38,5 @@ td {
 .total > * {
   font-size: 1.25rem;
   font-weight: 800;
-  border-top: 3px solid var(--tinta);
+  border-top: 2px solid var(--tinta);
 }

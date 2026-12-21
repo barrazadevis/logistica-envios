@@ -4,9 +4,7 @@
   gap: 1.5rem;
 }
 aside {
-  padding: 1.25rem;
-  color: #fff;
-  background: var(--tinta);
+  padding: 1.5rem;
   border-radius: var(--radio);
 }
 h2 {
@@ -20,13 +18,19 @@ dl div {
   justify-content: space-between;
   gap: 1rem;
   padding: 0.5rem 0;
-  border-bottom: 1px solid rgb(255 255 255 / 18%);
+  border-bottom: 1px solid var(--linea);
+}
+dt {
+  color: var(--secundario);
 }
 dd {
   margin: 0;
   text-align: right;
   white-space: nowrap;
   font-variant-numeric: tabular-nums;
+}
+dl .total dt {
+  color: inherit;
 }
 dl .total {
   font-size: 1.3rem;
@@ -35,9 +39,7 @@ dl .total {
 }
 .principal {
   width: 100%;
-  color: var(--tinta);
-  background: var(--senal);
-  border-color: var(--senal);
+  padding-block: 0.75rem;
 }
 @media (min-width: 64rem) {
   .disposicion {

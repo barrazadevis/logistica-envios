@@ -9,19 +9,23 @@ import { cargarDocumento, IMPRIMIR_AL_ABRIR } from './carga-documento';
   imports: [CurrencyPipe, RouterLink],
   template: `
     @if (envio.datos(); as venta) {
-      <h1>Venta registrada</h1>
-      <p class="etiqueta">Número de remesa</p>
-      <p class="numero">{{ venta.numeroRemesa }}</p>
-      <p>
-        De {{ venta.remitente.ciudad.nombre }} a {{ venta.destinatario.ciudad.nombre }}. Total a
-        pagar:
-        <strong>{{ venta.liquidacion.total | currency: 'COP' : 'symbol-narrow' : '1.2-2' }}</strong>
-      </p>
-      <div class="acciones">
-        <a class="boton principal" routerLink="remesa" [state]="imprimir">Imprimir Remesa</a>
-        <a class="boton principal" routerLink="factura">Generar Factura</a>
-        <a class="boton" routerLink="/envios/nuevo">Registrar otro envío</a>
-      </div>
+      <section class="oscuro">
+        <h1>Venta registrada</h1>
+        <p class="etiqueta">Número de remesa</p>
+        <p class="numero destacado">{{ venta.numeroRemesa }}</p>
+        <p>
+          De {{ venta.remitente.ciudad.nombre }} a {{ venta.destinatario.ciudad.nombre }}. Total a
+          pagar:
+          <strong>{{
+            venta.liquidacion.total | currency: 'COP' : 'symbol-narrow' : '1.2-2'
+          }}</strong>
+        </p>
+        <div class="acciones">
+          <a class="boton principal" routerLink="remesa" [state]="imprimir">Imprimir Remesa</a>
+          <a class="boton" routerLink="factura">Generar Factura</a>
+          <a class="boton" routerLink="/envios/nuevo">Registrar otro envío</a>
+        </div>
+      </section>
     } @else if (envio.error()) {
       <p class="mensaje error" role="alert">
         {{ envio.error() }}
@@ -32,15 +36,20 @@ import { cargarDocumento, IMPRIMIR_AL_ABRIR } from './carga-documento';
     }
   `,
   styles: `
+    section {
+      padding: clamp(1.5rem, 5vw, 3.5rem);
+      border-radius: var(--radio);
+    }
     .etiqueta {
-      margin: 1.5rem 0 0;
+      margin: 2rem 0 0;
+      color: var(--secundario);
     }
     .numero {
       margin: 0 0 1rem;
       font-size: clamp(3rem, 12vw, 6rem);
-      font-weight: 800;
-      line-height: 1;
-      font-variant-numeric: tabular-nums;
+      font-weight: 700;
+      letter-spacing: -0.03em;
+      line-height: 1.1;
     }
     .acciones {
       display: flex;
