@@ -1,3 +1,12 @@
+:host {
+  display: block;
+}
+/* Compensa la barra de desplazamiento: el menú no se corre entre pantallas con y sin ella. */
+@media screen {
+  :host {
+    padding-left: calc(100vw - 100%);
+  }
+}
 header {
   position: sticky;
   top: 0;
