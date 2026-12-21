@@ -1,0 +1,93 @@
+<h1>Reporte de ventas</h1>
+
+@if (datos(); as ventas) {
+  @if (ventas.total === 0) {
+    <p>
+      Aún no hay ventas registradas. <a routerLink="/envios/nuevo">Registrar el primer envío</a>
+    </p>
+  } @else {
+    <p class="secundario">
+      {{ ventas.total | number }} {{ ventas.total === 1 ? 'venta' : 'ventas' }}
+    </p>
+    <div class="tabla" tabindex="0" role="region" aria-label="Ventas registradas">
+      <table>
+        <thead>
+          <tr>
+            <th scope="col">Número de Guía</th>
+            <th scope="col">Origen</th>
+            <th scope="col">Destino</th>
+            <th scope="col" class="cifra">Peso</th>
+            <th scope="col" class="cifra">Valor Declarado</th>
+            <th scope="col">Acciones</th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (venta of ventas.elementos; track venta.numeroRemesa) {
+            <tr>
+              <th scope="row">{{ venta.numeroRemesa }}</th>
+              <td>
+                <strong>{{ venta.remitente.ciudad.nombre }}</strong>
+                <span>{{ venta.remitente.direccion }}</span>
+              </td>
+              <td>
+                <strong>{{ venta.destinatario.ciudad.nombre }}</strong>
+                <span>{{ venta.destinatario.direccion }}</span>
+              </td>
+              <td class="cifra">{{ venta.paquete.pesoKg | number: '1.0-3' }} kg</td>
+              <td class="cifra">
+                {{ venta.paquete.valorDeclarado | currency: 'COP' : 'symbol-narrow' : '1.0-0' }}
+              </td>
+              <td>
+                <div class="acciones">
+                  <a
+                    class="boton"
+                    [routerLink]="['/envios', venta.numeroRemesa, 'remesa']"
+                    [state]="imprimir"
+                    [attr.aria-label]="'Imprimir Guía ' + venta.numeroRemesa"
+                    >Imprimir Guía</a
+                  >
+                  <a
+                    class="boton"
+                    [routerLink]="['/envios', venta.numeroRemesa, 'factura']"
+                    [state]="imprimir"
+                    [attr.aria-label]="'Imprimir Factura ' + venta.numeroRemesa"
+                    >Imprimir Factura</a
+                  >
+                </div>
+              </td>
+            </tr>
+          } @empty {
+            <tr>
+              <td colspan="6">
+                Esta página no tiene ventas. <a routerLink="/reporte">Ir a la primera</a>
+              </td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+
+    @if (paginas() > 1) {
+      <nav class="paginas" aria-label="Páginas del reporte">
+        @if (pagina() > 1) {
+          <a class="boton" routerLink="/reporte" [queryParams]="{ pagina: pagina() - 1 }"
+            >Anterior</a
+          >
+        }
+        <span>Página {{ pagina() }} de {{ paginas() }}</span>
+        @if (pagina() < paginas()) {
+          <a class="boton" routerLink="/reporte" [queryParams]="{ pagina: pagina() + 1 }"
+            >Siguiente</a
+          >
+        }
+      </nav>
+    }
+  }
+} @else if (ventas.error()) {
+  <p class="mensaje error" role="alert">
+    No se pudo cargar el reporte.
+    <button type="button" (click)="ventas.reload()">Reintentar</button>
+  </p>
+} @else {
+  <p role="status">Cargando…</p>
+}

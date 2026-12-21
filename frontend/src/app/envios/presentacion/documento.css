@@ -1,0 +1,43 @@
+header {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 1rem;
+  padding-bottom: 1rem;
+  border-bottom: 3px solid var(--tinta);
+}
+header p,
+h1 {
+  margin: 0;
+}
+header .numero {
+  font-size: 2rem;
+  font-weight: 800;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+}
+.partes {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr));
+  gap: 1.5rem;
+  padding: 1.25rem 0;
+}
+table {
+  width: 100%;
+  border-collapse: collapse;
+}
+th,
+td {
+  padding: 0.5rem 0;
+  text-align: left;
+  border-top: 1px solid var(--linea);
+}
+td {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+.total > * {
+  font-size: 1.25rem;
+  font-weight: 800;
+  border-top: 3px solid var(--tinta);
+}

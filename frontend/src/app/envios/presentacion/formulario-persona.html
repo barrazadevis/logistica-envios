@@ -1,0 +1,64 @@
+<fieldset>
+  <legend>{{ esRemitente() ? 'Remitente (origen)' : 'Destinatario (destino)' }}</legend>
+  <div class="rejilla">
+    <app-campo-seleccion
+      etiqueta="Tipo de documento"
+      [idCampo]="ruta('tipoDocumento')"
+      [valor]="persona().tipoDocumento"
+      [opciones]="tiposDocumento"
+      [error]="errores()[ruta('tipoDocumento')]"
+      (valorCambiado)="cambio.emit({ campo: 'tipoDocumento', valor: $event })"
+      (salida)="salida.emit(ruta('tipoDocumento'))"
+    />
+    <app-campo-texto
+      etiqueta="Número de documento"
+      [idCampo]="ruta('numeroDocumento')"
+      [valor]="persona().numeroDocumento"
+      [filtro]="filtroDocumento()"
+      [error]="errores()[ruta('numeroDocumento')]"
+      (valorCambiado)="cambio.emit({ campo: 'numeroDocumento', valor: $event })"
+      (salida)="salida.emit(ruta('numeroDocumento'))"
+    />
+    @for (nombre of nombres; track nombre.campo) {
+      <app-campo-texto
+        [etiqueta]="nombre.etiqueta"
+        [opcional]="nombre.opcional"
+        [idCampo]="ruta(nombre.campo)"
+        [valor]="persona()[nombre.campo]"
+        [filtro]="filtroNombre"
+        [error]="errores()[ruta(nombre.campo)]"
+        (valorCambiado)="cambio.emit({ campo: nombre.campo, valor: $event })"
+        (salida)="salida.emit(ruta(nombre.campo))"
+      />
+    }
+    <app-campo-seleccion
+      [etiqueta]="esRemitente() ? 'Ciudad de origen' : 'Ciudad de destino'"
+      [idCampo]="ruta('codigoCiudad')"
+      [valor]="persona().codigoCiudad"
+      [opciones]="ciudades()"
+      [error]="errores()[ruta('codigoCiudad')]"
+      (valorCambiado)="cambio.emit({ campo: 'codigoCiudad', valor: $event })"
+      (salida)="salida.emit(ruta('codigoCiudad'))"
+    />
+    <app-campo-texto
+      etiqueta="Teléfono"
+      teclado="numeric"
+      [idCampo]="ruta('telefono')"
+      [valor]="persona().telefono"
+      [filtro]="filtroTelefono"
+      [error]="errores()[ruta('telefono')]"
+      (valorCambiado)="cambio.emit({ campo: 'telefono', valor: $event })"
+      (salida)="salida.emit(ruta('telefono'))"
+    />
+    <app-campo-texto
+      class="ancho"
+      etiqueta="Dirección"
+      [idCampo]="ruta('direccion')"
+      [valor]="persona().direccion"
+      [filtro]="filtroDireccion"
+      [error]="errores()[ruta('direccion')]"
+      (valorCambiado)="cambio.emit({ campo: 'direccion', valor: $event })"
+      (salida)="salida.emit(ruta('direccion'))"
+    />
+  </div>
+</fieldset>

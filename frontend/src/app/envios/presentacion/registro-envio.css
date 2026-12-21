@@ -1,0 +1,51 @@
+.disposicion,
+.datos {
+  display: grid;
+  gap: 1.5rem;
+}
+aside {
+  padding: 1.25rem;
+  color: #fff;
+  background: var(--tinta);
+  border-radius: var(--radio);
+}
+h2 {
+  margin: 0 0 0.5rem;
+}
+dl {
+  margin: 0 0 1rem;
+}
+dl div {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.5rem 0;
+  border-bottom: 1px solid rgb(255 255 255 / 18%);
+}
+dd {
+  margin: 0;
+  text-align: right;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+dl .total {
+  font-size: 1.3rem;
+  font-weight: 700;
+  border-bottom: 0;
+}
+.principal {
+  width: 100%;
+  color: var(--tinta);
+  background: var(--senal);
+  border-color: var(--senal);
+}
+@media (min-width: 64rem) {
+  .disposicion {
+    grid-template-columns: minmax(0, 1fr) 21rem;
+    align-items: start;
+  }
+  aside {
+    position: sticky;
+    top: 1rem;
+  }
+}

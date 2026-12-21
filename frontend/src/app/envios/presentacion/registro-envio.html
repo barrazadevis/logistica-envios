@@ -1,0 +1,128 @@
+<h1>Registrar envío</h1>
+
+@if (cargaFallida()) {
+  <p class="mensaje error" role="alert">
+    No se pudieron cargar las tarifas o las ciudades.
+    <button type="button" (click)="reintentarCarga()">Reintentar</button>
+  </p>
+}
+
+<form novalidate class="disposicion" (submit)="registrar($event)">
+  <div class="datos">
+    @for (extremo of extremos; track extremo) {
+      <app-formulario-persona
+        [extremo]="extremo"
+        [persona]="store.personas[extremo]()"
+        [ciudades]="ciudades()"
+        [errores]="store.errores()"
+        (cambio)="store.cambiarPersona(extremo, $event.campo, $event.valor)"
+        (salida)="store.visitar($event)"
+      />
+    }
+
+    <fieldset>
+      <legend>Paquete</legend>
+      <div class="rejilla tercios">
+        @for (dimension of dimensiones; track dimension.campo) {
+          <app-campo-texto
+            teclado="decimal"
+            [etiqueta]="dimension.etiqueta"
+            [idCampo]="'paquete.' + dimension.campo"
+            [valor]="store.paquete()[dimension.campo]"
+            [filtro]="filtroDimension"
+            [error]="store.errores()['paquete.' + dimension.campo]"
+            (valorCambiado)="store.cambiarPaquete(dimension.campo, $event)"
+            (salida)="store.visitar('paquete.' + dimension.campo)"
+          />
+        }
+        <app-campo-texto
+          etiqueta="Peso (kg)"
+          teclado="decimal"
+          idCampo="paquete.pesoKg"
+          [valor]="store.paquete().pesoKg"
+          [filtro]="filtroPeso"
+          [error]="store.errores()['paquete.pesoKg']"
+          (valorCambiado)="store.cambiarPaquete('pesoKg', $event)"
+          (salida)="store.visitar('paquete.pesoKg')"
+        />
+        <app-campo-texto
+          etiqueta="Valor declarado (COP)"
+          teclado="numeric"
+          idCampo="paquete.valorDeclarado"
+          [valor]="store.paquete().valorDeclarado"
+          [filtro]="filtroPesos"
+          [ayuda]="
+            (store.paquete().valorDeclarado | currency: 'COP' : 'symbol-narrow' : '1.0-0') ?? ''
+          "
+          [error]="store.errores()['paquete.valorDeclarado']"
+          (valorCambiado)="store.cambiarPaquete('valorDeclarado', $event)"
+          (salida)="store.visitar('paquete.valorDeclarado')"
+        />
+      </div>
+    </fieldset>
+  </div>
+
+  <aside aria-label="Liquidación">
+    <h2>Liquidación</h2>
+    @let liquidacion = store.liquidacion();
+    <dl>
+      <div>
+        <dt>Volumen</dt>
+        <dd>
+          @if (store.volumen(); as volumen) {
+            {{ volumen | number: '1.3-12' }} m³
+          } @else {
+            —
+          }
+        </dd>
+      </div>
+      <div>
+        <dt>Valor bruto</dt>
+        <dd>{{ (store.valorBruto() | currency: 'COP' : 'symbol-narrow' : '1.2-2') ?? '—' }}</dd>
+      </div>
+      <div>
+        <dt>
+          Recargo valor declarado
+          @if (liquidacion) {
+            ({{ liquidacion.porcentajeRecargo | number }} %)
+          }
+        </dt>
+        <dd>
+          {{
+            (liquidacion?.cargoValorDeclarado | currency: 'COP' : 'symbol-narrow' : '1.2-2') ?? '—'
+          }}
+        </dd>
+      </div>
+      <div>
+        <dt>Subtotal</dt>
+        <dd>{{ (liquidacion?.subtotal | currency: 'COP' : 'symbol-narrow' : '1.2-2') ?? '—' }}</dd>
+      </div>
+      <div>
+        <dt>
+          IVA
+          @if (liquidacion) {
+            ({{ liquidacion.porcentajeIva | number }} %)
+          }
+        </dt>
+        <dd>{{ (liquidacion?.iva | currency: 'COP' : 'symbol-narrow' : '1.2-2') ?? '—' }}</dd>
+      </div>
+      <div class="total">
+        <dt>Total a pagar</dt>
+        <dd>{{ (liquidacion?.total | currency: 'COP' : 'symbol-narrow' : '1.2-2') ?? '—' }}</dd>
+      </div>
+    </dl>
+
+    <div aria-live="polite">
+      @for (motivo of store.bloqueos(); track motivo) {
+        <p class="mensaje error">{{ motivo }}</p>
+      }
+    </div>
+    @if (store.rechazo(); as rechazo) {
+      <p class="mensaje error" role="alert">{{ rechazo }}</p>
+    }
+
+    <button type="submit" class="principal" [disabled]="!store.puedeIntentar()">
+      {{ store.enviando() ? 'Registrando…' : 'Registrar venta' }}
+    </button>
+  </aside>
+</form>
