@@ -1,5 +1,8 @@
 <fieldset>
-  <legend>{{ esRemitente() ? 'Remitente (origen)' : 'Destinatario (destino)' }}</legend>
+  <legend>
+    <span class="insignia"><app-icono [nombre]="esRemitente() ? 'origen' : 'destino'" /></span>
+    {{ esRemitente() ? 'Remitente (origen)' : 'Destinatario (destino)' }}
+  </legend>
   <div class="rejilla">
     <app-campo-seleccion
       etiqueta="Tipo de documento"

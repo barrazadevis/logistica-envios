@@ -9,6 +9,7 @@ import {
   soloDigitos,
   soloLetras,
 } from '../../compartido/ui/filtros';
+import { Icono } from '../../compartido/ui/icono';
 import { Extremo } from '../aplicacion/registro-envio.store';
 import {
   CampoPersona,
@@ -29,7 +30,7 @@ const FILTRO_DOCUMENTO: Record<TipoDocumento | '', Filtro> = {
 
 @Component({
   selector: 'app-formulario-persona',
-  imports: [CampoTexto, CampoSeleccion],
+  imports: [CampoTexto, CampoSeleccion, Icono],
   templateUrl: './formulario-persona.html',
 })
 export class FormularioPersona {

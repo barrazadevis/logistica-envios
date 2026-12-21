@@ -1,0 +1,24 @@
+<header class="no-imprimir">
+  <div class="barra">
+    <div class="marca">
+      <span class="sello"><app-icono nombre="paquete" /></span>
+      <strong>Logística Envíos</strong>
+    </div>
+    <nav aria-label="Principal">
+      <a routerLink="/envios/nuevo" routerLinkActive="activo" ariaCurrentWhenActive="page">
+        <app-icono nombre="mas" />Registrar envío
+      </a>
+      <a routerLink="/reporte" routerLinkActive="activo" ariaCurrentWhenActive="page">
+        <app-icono nombre="reporte" />Reporte
+      </a>
+    </nav>
+    <div class="usuario">
+      <span class="iniciales" aria-hidden="true">{{ iniciales() }}</span>
+      <span class="nombre">{{ sesion.usuario()?.nombreCompleto }}</span>
+      <button type="button" aria-label="Salir" title="Salir" (click)="sesion.cerrar()">
+        <app-icono nombre="salir" />
+      </button>
+    </div>
+  </div>
+</header>
+<main><router-outlet /></main>

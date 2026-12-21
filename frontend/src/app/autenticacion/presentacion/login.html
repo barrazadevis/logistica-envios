@@ -1,4 +1,23 @@
+<!-- Decorativo: una red de rutas con un trayecto resaltado. -->
+<svg class="rutas" viewBox="0 0 600 800" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+  <path
+    class="red"
+    d="M-20 180L150 120 330 210 470 90 640 160M150 120L110 330 250 430 330 210M250 430L440 390 470 90M440 390L640 470M110 330L-20 420M250 430L190 620 370 690 440 390M190 620L-20 700M370 690L640 640M190 620L140 820M370 690L420 820"
+  />
+  <path class="trayecto" d="M110 330L250 430 440 390 470 90" />
+  <g class="nodos">
+    <circle cx="150" cy="120" r="5" />
+    <circle cx="330" cy="210" r="5" />
+    <circle cx="250" cy="430" r="5" />
+    <circle cx="440" cy="390" r="5" />
+    <circle cx="190" cy="620" r="5" />
+    <circle cx="370" cy="690" r="5" />
+  </g>
+  <circle class="origen" cx="110" cy="330" r="10" />
+  <circle class="destino" cx="470" cy="90" r="10" />
+</svg>
 <main>
+  <span class="sello"><app-icono nombre="paquete" /></span>
   <h1 class="destacado">Logística Envíos</h1>
   <p class="secundario">Registro, liquidación y consulta de remesas</p>
 

@@ -44,14 +44,14 @@
                     [routerLink]="['/envios', venta.numeroRemesa, 'remesa']"
                     [state]="imprimir"
                     [attr.aria-label]="'Imprimir Guía ' + venta.numeroRemesa"
-                    >Imprimir Guía</a
+                    ><app-icono nombre="imprimir" />Imprimir Guía</a
                   >
                   <a
                     class="boton"
                     [routerLink]="['/envios', venta.numeroRemesa, 'factura']"
                     [state]="imprimir"
                     [attr.aria-label]="'Imprimir Factura ' + venta.numeroRemesa"
-                    >Imprimir Factura</a
+                    ><app-icono nombre="factura" />Imprimir Factura</a
                   >
                 </div>
               </td>

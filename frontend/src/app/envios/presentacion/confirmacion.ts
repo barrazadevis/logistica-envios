@@ -1,29 +1,37 @@
 import { CurrencyPipe } from '@angular/common';
 import { Component, inject, input } from '@angular/core';
 import { RouterLink } from '@angular/router';
+import { Icono } from '../../compartido/ui/icono';
 import { EnviosRepositorio } from '../dominio/repositorios';
 import { cargarDocumento, IMPRIMIR_AL_ABRIR } from './carga-documento';
+import { Ruta } from './ruta';
 
 @Component({
   selector: 'app-confirmacion',
-  imports: [CurrencyPipe, RouterLink],
+  imports: [CurrencyPipe, RouterLink, Icono, Ruta],
   template: `
     @if (envio.datos(); as venta) {
       <section>
-        <h1>Venta registrada</h1>
+        <h1>
+          <span class="listo"><app-icono nombre="listo" /></span>Venta registrada
+        </h1>
         <p class="etiqueta">Número de remesa</p>
         <p class="numero destacado">{{ venta.numeroRemesa }}</p>
-        <p>
-          De {{ venta.remitente.ciudad.nombre }} a {{ venta.destinatario.ciudad.nombre }}. Total a
-          pagar:
+        <app-ruta [origen]="venta.remitente" [destino]="venta.destinatario" />
+        <p class="total">
+          Total a pagar
           <strong>{{
             venta.liquidacion.total | currency: 'COP' : 'symbol-narrow' : '1.2-2'
           }}</strong>
         </p>
         <div class="acciones">
-          <a class="boton principal" routerLink="remesa" [state]="imprimir">Imprimir Remesa</a>
-          <a class="boton" routerLink="factura">Generar Factura</a>
-          <a class="boton" routerLink="/envios/nuevo">Registrar otro envío</a>
+          <a class="boton principal" routerLink="remesa" [state]="imprimir"
+            ><app-icono nombre="imprimir" />Imprimir Remesa</a
+          >
+          <a class="boton" routerLink="factura"><app-icono nombre="factura" />Generar Factura</a>
+          <a class="boton" routerLink="/envios/nuevo"
+            ><app-icono nombre="mas" />Registrar otro envío</a
+          >
         </div>
       </section>
     } @else if (envio.error()) {
@@ -36,7 +44,39 @@ import { cargarDocumento, IMPRIMIR_AL_ABRIR } from './carga-documento';
     }
   `,
   styles: `
+    h1 {
+      display: flex;
+      gap: 0.75rem;
+      align-items: center;
+    }
+    .listo {
+      display: grid;
+      place-items: center;
+      width: 2.5rem;
+      height: 2.5rem;
+      color: #fff;
+      font-size: 1.25rem;
+      background: #1c7c4a;
+      border-radius: 50%;
+    }
+    app-ruta,
+    .total {
+      padding: 1.25rem 0;
+      border-top: 1px dashed var(--borde);
+    }
+    .total {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      margin: 0;
+    }
+    .total strong {
+      font-size: 1.5rem;
+    }
     section {
+      max-width: 50rem;
+      margin: 0 auto;
+      box-shadow: var(--sombra);
       padding: clamp(1.5rem, 5vw, 3.5rem);
       background: var(--superficie);
       border: 1px solid var(--linea);

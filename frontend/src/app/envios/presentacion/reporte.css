@@ -3,6 +3,7 @@
   background: var(--superficie);
   border: 1px solid var(--linea);
   border-radius: var(--radio);
+  box-shadow: var(--sombra);
 }
 table {
   width: 100%;
@@ -20,6 +21,12 @@ thead th {
   color: var(--secundario);
   font-size: 0.875rem;
   font-weight: 600;
+}
+tbody tr {
+  transition: background 0.15s;
+}
+tbody tr:hover {
+  background: #f8f9fa;
 }
 tbody th {
   font-variant-numeric: tabular-nums;
@@ -45,7 +52,10 @@ td.cifra {
   gap: 0.5rem;
 }
 .acciones .boton {
+  padding: 0.4rem 0.9rem;
+  font-size: 0.9375rem;
   white-space: nowrap;
+  background: var(--superficie);
 }
 .paginas {
   margin-top: 1rem;

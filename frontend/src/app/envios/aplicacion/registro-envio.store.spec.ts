@@ -84,6 +84,12 @@ describe('RegistroEnvioStore', () => {
     expect(store.valorBruto()).toBe(47_000);
   });
 
+  it('toma los límites de los medidores del tarifario vigente', () => {
+    store.cambiarPaquete('valorDeclarado', '80000');
+    expect(store.valorDeclarado()).toBe(80_000);
+    expect(store.limites()).toEqual({ volumenM3: 1.2, valorDeclarado: 1_500_000 });
+  });
+
   it('rehace el cálculo cuando cambian las tarifas, sin perder lo escrito', async () => {
     llenar();
     configuracion.tarifario.mockResolvedValue({ ...TARIFARIO, tarifaBase: 50_000 });

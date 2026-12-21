@@ -21,7 +21,10 @@
     }
 
     <fieldset>
-      <legend>Paquete</legend>
+      <legend>
+        <span class="insignia"><app-icono nombre="paquete" /></span>
+        Paquete
+      </legend>
       <div class="rejilla tercios">
         @for (dimension of dimensiones; track dimension.campo) {
           <app-campo-texto
@@ -64,18 +67,33 @@
 
   <aside aria-label="Liquidación">
     <h2>Liquidación</h2>
+    @let limites = store.limites();
+    <div class="uso">
+      <p>
+        <span>Volumen</span>
+        <span>
+          <strong>{{ (store.volumen() | number: '1.3-12') ?? '—' }}</strong>
+          @if (limites) {
+            de {{ limites.volumenM3 | number }} m³
+          }
+        </span>
+      </p>
+      <app-medidor [valor]="store.volumen()" [limite]="limites?.volumenM3 ?? null" />
+      <p>
+        <span>Valor declarado</span>
+        <span>
+          <strong>{{
+            (store.valorDeclarado() | currency: 'COP' : 'symbol-narrow' : '1.0-0') ?? '—'
+          }}</strong>
+          @if (limites) {
+            de {{ limites.valorDeclarado | currency: 'COP' : 'symbol-narrow' : '1.0-0' }}
+          }
+        </span>
+      </p>
+      <app-medidor [valor]="store.valorDeclarado()" [limite]="limites?.valorDeclarado ?? null" />
+    </div>
     @let liquidacion = store.liquidacion();
     <dl>
-      <div>
-        <dt>Volumen</dt>
-        <dd>
-          @if (store.volumen(); as volumen) {
-            {{ volumen | number: '1.3-12' }} m³
-          } @else {
-            —
-          }
-        </dd>
-      </div>
       <div>
         <dt>Valor bruto</dt>
         <dd>{{ (store.valorBruto() | currency: 'COP' : 'symbol-narrow' : '1.2-2') ?? '—' }}</dd>

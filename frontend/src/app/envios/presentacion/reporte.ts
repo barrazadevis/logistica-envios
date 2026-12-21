@@ -1,12 +1,13 @@
 import { CurrencyPipe, DecimalPipe } from '@angular/common';
 import { Component, computed, inject, input, resource } from '@angular/core';
 import { RouterLink } from '@angular/router';
+import { Icono } from '../../compartido/ui/icono';
 import { EnviosRepositorio } from '../dominio/repositorios';
 import { IMPRIMIR_AL_ABRIR } from './carga-documento';
 
 @Component({
   selector: 'app-reporte',
-  imports: [CurrencyPipe, DecimalPipe, RouterLink],
+  imports: [CurrencyPipe, DecimalPipe, RouterLink, Icono],
   templateUrl: './reporte.html',
   styleUrl: './reporte.css',
 })

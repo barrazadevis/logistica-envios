@@ -1,14 +1,18 @@
 import { Location } from '@angular/common';
 import { Component, inject, input, output } from '@angular/core';
+import { Icono } from '../../compartido/ui/icono';
 
 /** Lo común a remesa y factura: barra de acciones, estados de carga y hoja imprimible. */
 @Component({
   selector: 'app-marco-documento',
+  imports: [Icono],
   template: `
     <div class="acciones no-imprimir">
       <button type="button" (click)="ubicacion.back()">Volver</button>
       @if (listo()) {
-        <button type="button" class="principal" (click)="imprimir()">Imprimir</button>
+        <button type="button" class="principal" (click)="imprimir()">
+          <app-icono nombre="imprimir" />Imprimir
+        </button>
       }
     </div>
     @if (listo()) {
@@ -38,6 +42,7 @@ import { Component, inject, input, output } from '@angular/core';
       background: #fff;
       border: 1px solid var(--linea);
       border-radius: var(--radio);
+      box-shadow: var(--sombra);
     }
     @media print {
       :host {
@@ -46,6 +51,7 @@ import { Component, inject, input, output } from '@angular/core';
       article {
         padding: 0;
         border: 0;
+        box-shadow: none;
       }
     }
   `,

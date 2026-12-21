@@ -8,12 +8,28 @@ aside {
   background: var(--superficie);
   border: 1px solid var(--linea);
   border-radius: var(--radio);
+  box-shadow: var(--sombra);
 }
 h2 {
   margin: 0 0 0.5rem;
 }
+.uso p {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  margin: 0.75rem 0 0.375rem;
+  color: var(--secundario);
+  font-size: 0.875rem;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+.uso strong {
+  color: var(--tinta);
+}
 dl {
-  margin: 0 0 1rem;
+  margin-top: 1.25rem;
+  margin-inline: 0;
+  margin-bottom: 1rem;
 }
 dl div {
   display: flex;
@@ -35,6 +51,11 @@ dl .total dt {
   color: inherit;
 }
 dl .total {
+  align-items: baseline;
+  margin-top: 0.75rem;
+  padding: 0.875rem 1rem;
+  background: var(--fondo);
+  border-radius: var(--radio-campo);
   font-size: 1.3rem;
   font-weight: 700;
   border-bottom: 0;
@@ -45,11 +66,11 @@ dl .total {
 }
 @media (min-width: 64rem) {
   .disposicion {
-    grid-template-columns: minmax(0, 1fr) 21rem;
+    grid-template-columns: minmax(0, 1fr) 23rem;
     align-items: start;
   }
   aside {
     position: sticky;
-    top: 1rem;
+    top: 5.5rem;
   }
 }

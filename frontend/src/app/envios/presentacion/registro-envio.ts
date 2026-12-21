@@ -3,13 +3,15 @@ import { afterNextRender, Component, computed, ElementRef, inject, Injector } fr
 import { Router } from '@angular/router';
 import { CampoTexto } from '../../compartido/ui/campo-texto';
 import { decimal, pesos } from '../../compartido/ui/filtros';
+import { Icono } from '../../compartido/ui/icono';
 import { Extremo, RegistroEnvioStore } from '../aplicacion/registro-envio.store';
 import { CampoPaquete, DECIMALES_DIMENSION, DECIMALES_PESO } from '../dominio/paquete';
 import { FormularioPersona } from './formulario-persona';
+import { Medidor } from './medidor';
 
 @Component({
   selector: 'app-registro-envio',
-  imports: [CampoTexto, FormularioPersona, CurrencyPipe, DecimalPipe],
+  imports: [CampoTexto, FormularioPersona, Icono, Medidor, CurrencyPipe, DecimalPipe],
   providers: [RegistroEnvioStore],
   templateUrl: './registro-envio.html',
   styleUrl: './registro-envio.css',

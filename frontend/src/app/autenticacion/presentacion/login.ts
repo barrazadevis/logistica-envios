@@ -1,10 +1,12 @@
 import { Component, computed, inject, input, signal } from '@angular/core';
 import { Router } from '@angular/router';
 import { ErrorApi } from '../../compartido/errores/error-api';
+import { Icono } from '../../compartido/ui/icono';
 import { SesionStore } from '../aplicacion/sesion.store';
 
 @Component({
   selector: 'app-login',
+  imports: [Icono],
   templateUrl: './login.html',
   styleUrl: './login.css',
 })

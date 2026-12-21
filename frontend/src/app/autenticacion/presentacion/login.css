@@ -2,8 +2,67 @@
   display: grid;
   place-items: center;
   min-height: 100vh;
-  padding: 1.5rem;
+  padding: 1rem;
   background: var(--superficie);
+}
+.rutas {
+  display: none;
+  width: 100%;
+  height: calc(100vh - 2rem);
+  fill: none;
+  background: linear-gradient(160deg, #e6e8eb, #f6f7f8);
+  border-radius: var(--radio);
+}
+.red {
+  stroke: #c3c7cc;
+  stroke-width: 1.5;
+}
+.trayecto {
+  stroke: var(--tinta);
+  stroke-width: 3;
+  stroke-linejoin: round;
+  stroke-dasharray: 800;
+}
+.nodos {
+  fill: #a4a9af;
+}
+.origen {
+  fill: var(--tinta);
+}
+.destino {
+  fill: #fff;
+  stroke: var(--tinta);
+  stroke-width: 4;
+}
+.sello {
+  display: grid;
+  place-items: center;
+  width: 3.5rem;
+  height: 3.5rem;
+  margin-bottom: 1.5rem;
+  color: #fff;
+  font-size: 1.5rem;
+  background: linear-gradient(180deg, #333538, #18191a);
+  border-radius: 1rem;
+  box-shadow: 0 10px 24px -8px rgb(24 25 26 / 50%);
+}
+@media (min-width: 60rem) {
+  :host {
+    grid-template-columns: 1fr 1fr;
+  }
+  .rutas {
+    display: block;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .trayecto {
+    animation: recorrer 1.6s ease-in-out;
+  }
+}
+@keyframes recorrer {
+  from {
+    stroke-dashoffset: 800;
+  }
 }
 main {
   width: min(25rem, 100%);
@@ -18,7 +77,7 @@ form {
   gap: 1.5rem;
   margin-top: 2.5rem;
 }
-/* En esta pantalla, sin tarjetas, los campos son solo una línea. */
+/* En esta pantalla los campos son solo una línea. */
 .campo label {
   margin: 0;
   color: var(--secundario);

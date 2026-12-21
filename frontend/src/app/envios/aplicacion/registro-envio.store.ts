@@ -83,6 +83,18 @@ export class RegistroEnvioStore {
     return largo && ancho && alto ? calcularVolumen(largo, ancho, alto) : null;
   });
 
+  readonly valorDeclarado = computed(() => this.medida('valorDeclarado'));
+
+  readonly limites = computed(() => {
+    const tarifario = this.vigente();
+    return (
+      tarifario && {
+        volumenM3: tarifario.limiteVolumenM3,
+        valorDeclarado: tarifario.topeValorDeclarado,
+      }
+    );
+  });
+
   /** Depende solo del peso, por eso se muestra antes de conocer el valor declarado. */
   readonly valorBruto = computed(() => {
     const tarifario = this.vigente();
@@ -93,7 +105,7 @@ export class RegistroEnvioStore {
   readonly liquidacion = computed(() => {
     const tarifario = this.vigente();
     const peso = this.medida('pesoKg');
-    const valor = this.medida('valorDeclarado');
+    const valor = this.valorDeclarado();
     return tarifario && peso && valor ? liquidar(tarifario, peso, valor) : null;
   });
 
@@ -103,7 +115,7 @@ export class RegistroEnvioStore {
     if (!tarifario) return [];
 
     const volumen = this.volumen();
-    const valor = this.medida('valorDeclarado');
+    const valor = this.valorDeclarado();
     return [
       volumen === null ? null : bloqueoPorVolumen(tarifario, volumen),
       valor === null ? null : bloqueoPorValorDeclarado(tarifario, valor),
